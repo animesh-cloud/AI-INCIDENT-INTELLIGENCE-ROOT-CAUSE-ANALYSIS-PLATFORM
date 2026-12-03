@@ -1,0 +1,52 @@
+"""FastAPI application entry point.
+
+Run from the backend/ folder:
+    uvicorn app.main:app --reload
+Swagger docs: http://localhost:8000/docs
+"""
+
+import logging
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+
+from app.core.config import settings
+from app.core.logging import setup_logging
+
+logger = logging.getLogger(__name__)
+
+APP_VERSION = "0.1.0"
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Startup
+    setup_logging()
+    logger.info("Starting AI Incident Intelligence API (env=%s)", settings.app_env)
+    if not settings.llm_configured:
+        logger.warning(
+            "No API key for LLM provider '%s'; LLM features are disabled.",
+            settings.llm_provider.value,
+        )
+    yield
+    # Shutdown
+    logger.info("Shutting down")
+
+
+app = FastAPI(
+    title="AI Incident Intelligence & Root Cause Analysis Platform",
+    description="Upload logs and docs, retrieve evidence, and investigate incidents.",
+    version=APP_VERSION,
+    lifespan=lifespan,
+)
+
+
+@app.get("/health", tags=["system"])
+def health() -> dict:
+    """Liveness check. Dependency checks (Postgres, Qdrant) are added later."""
+    return {
+        "status": "ok",
+        "version": APP_VERSION,
+        "environment": settings.app_env,
+        "llm_configured": settings.llm_configured,
+    }
