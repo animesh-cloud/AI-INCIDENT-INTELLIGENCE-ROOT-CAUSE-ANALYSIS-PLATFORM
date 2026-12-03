@@ -12,6 +12,8 @@ from fastapi import FastAPI
 
 from app.core.config import settings
 from app.core.logging import setup_logging
+from app.db.session import postgres_is_available
+from app.vectorstore.qdrant_client import qdrant_is_available
 
 logger = logging.getLogger(__name__)
 
@@ -43,10 +45,20 @@ app = FastAPI(
 
 @app.get("/health", tags=["system"])
 def health() -> dict:
-    """Liveness check. Dependency checks (Postgres, Qdrant) are added later."""
+    """Reports app status plus whether PostgreSQL and Qdrant are reachable.
+
+    Always returns 200 so the app is visibly "up"; `status` is "degraded" if a
+    dependency is down.
+    """
+    postgres_ok = postgres_is_available()
+    qdrant_ok = qdrant_is_available()
     return {
-        "status": "ok",
+        "status": "ok" if postgres_ok and qdrant_ok else "degraded",
         "version": APP_VERSION,
         "environment": settings.app_env,
         "llm_configured": settings.llm_configured,
+        "dependencies": {
+            "postgres": "up" if postgres_ok else "down",
+            "qdrant": "up" if qdrant_ok else "down",
+        },
     }
