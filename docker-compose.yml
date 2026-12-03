@@ -1,0 +1,40 @@
+# Local development services: PostgreSQL + Qdrant.
+#
+# Start:  docker compose --env-file backend/.env up -d
+# Stop:   docker compose down            (data is kept)
+# Reset:  docker compose down -v         (DELETES all data)
+#
+# Values come from backend/.env; the fallbacks after ":-" match .env.example.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: incident-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-incident_db}
+      POSTGRES_USER: ${POSTGRES_USER:-incident_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-incident_user} -d ${POSTGRES_DB:-incident_db}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: incident-qdrant
+    ports:
+      - "${QDRANT_PORT:-6333}:6333"   # REST API + web UI (http://localhost:6333/dashboard)
+      - "6334:6334"                   # gRPC
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  qdrant_data:
