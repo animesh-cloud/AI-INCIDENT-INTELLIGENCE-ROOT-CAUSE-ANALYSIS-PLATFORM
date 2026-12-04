@@ -20,9 +20,22 @@ Spec: [`PROJECT_PROMPT.md`](PROJECT_PROMPT.md).
 - Frontend: `npm run lint` clean, `npm run build` succeeds.
 - Frontend and backend start independently; through the Vite `/api` proxy they work together.
 
+## Phase 2: Core RAG (in progress)
+
+| Item | Status | Notes |
+|---|---|---|
+| Text extraction | Done | `app/rag/extraction.py`: PDF (pypdf), TXT, MD; cleaning; clear errors for empty/scanned/encrypted files |
+| Chunking | Done | `app/rag/chunking.py`: recursive splitter (800 chars, 120 overlap), never crosses pages, carries page number and section heading |
+| Embeddings | Pending | sentence-transformers + `BAAI/bge-small-en-v1.5` (384-dim) |
+| Qdrant collection + storage | Pending | |
+| Semantic retrieval, BM25, hybrid, reranking, citations | Pending | |
+| Upload/search API endpoints | Pending | |
+
+Tests: `tests/test_rag_ingestion.py` (8 passed). Scanned PDFs need OCR, which is not supported.
+
 ## Pending
 
-- **Phase 2:** document ingestion, chunking, embeddings, Qdrant collections, BM25 + hybrid search, reranking, citations.
+- **Phase 2 (remaining):** embeddings, Qdrant collection, BM25 + hybrid search, reranking, citations, API endpoints.
 - **Phase 3:** log parsing, incident classification, LangGraph workflow, root cause analysis, recommendations.
 - **Phase 4:** dashboard pages, upload center, incident history, analytics, investigation reports.
 - **Phase 5:** RAGAS evaluation, 5+ controlled incident scenarios, backend/frontend Dockerfiles, deployment.
@@ -41,5 +54,5 @@ Spec: [`PROJECT_PROMPT.md`](PROJECT_PROMPT.md).
 
 ## Next steps
 
-1. Start Phase 2 with document text extraction and chunking.
-2. Choose the embedding model and create the Qdrant collection with the matching vector size.
+1. Install sentence-transformers (pulls in PyTorch, ~2 GB) and add the embedding service.
+2. Create the Qdrant collection (384-dim, cosine) and store chunks with metadata payloads.
