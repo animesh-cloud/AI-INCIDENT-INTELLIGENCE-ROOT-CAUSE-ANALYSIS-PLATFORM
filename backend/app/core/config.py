@@ -55,6 +55,12 @@ class Settings(BaseSettings):
 
     # ---------- Embeddings & reranking ----------
     embedding_model: str = "BAAI/bge-small-en-v1.5"
+    # Must match the model's output size; verified at load time and when the
+    # Qdrant collection is created. Changing the model means re-ingesting.
+    embedding_dimension: int = 384
+    # BGE retrieval models expect this prefix on queries (not on passages).
+    embedding_query_prefix: str = "Represent this sentence for searching relevant passages: "
+    embedding_batch_size: int = 32
     reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
     # ---------- Uploads ----------

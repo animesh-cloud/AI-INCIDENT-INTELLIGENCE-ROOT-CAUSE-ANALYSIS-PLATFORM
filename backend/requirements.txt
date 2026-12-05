@@ -16,6 +16,7 @@ qdrant-client>=1.11
 
 # ---------- Document ingestion ----------
 pypdf>=5.0
+sentence-transformers>=3.0
 
 # ---------- Testing ----------
 pytest>=8.0
