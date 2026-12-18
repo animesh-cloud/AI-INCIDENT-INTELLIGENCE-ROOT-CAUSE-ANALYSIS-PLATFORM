@@ -10,6 +10,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from app.api.ask import router as ask_router
 from app.api.rag import router as rag_router
 from app.core.config import settings
 from app.core.logging import setup_logging
@@ -44,6 +45,7 @@ app = FastAPI(
 )
 
 app.include_router(rag_router)
+app.include_router(ask_router)
 
 
 @app.get("/health", tags=["system"])

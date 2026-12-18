@@ -5,6 +5,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
+from app.rag.answering import AnswerReport
+
 
 class SearchRequest(BaseModel):
     query: str = Field(min_length=1, max_length=2000)
@@ -62,3 +64,41 @@ class DocumentOut(BaseModel):
     updated_at: datetime
     # Only set by POST /documents: created | replaced | unchanged | duplicate_content
     outcome: str | None = None
+
+
+# ------------------------------------------------------------------ /ask
+class AskRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=2000)
+    limit: int = Field(default=6, ge=1, le=10, description="How many retrieved chunks to give the LLM.")
+    mode: Literal["hybrid", "dense", "bm25"] = "hybrid"
+    rerank: bool = True
+    document_name: str | None = None
+
+    @field_validator("question")
+    @classmethod
+    def not_blank(cls, v: str) -> str:
+        if not v.strip():
+            raise ValueError("question must not be blank")
+        return v.strip()
+
+
+class CitationCheckOut(BaseModel):
+    invalid_citations_removed: list[int] = Field(description="[n] markers the model used that matched no retrieved source; removed from the answer.")
+    uncited_sources: list[int] = Field(description="Retrieved sources the answer never cited.")
+
+
+class RetrievalOut(BaseModel):
+    mode: str
+    reranked: bool
+    chunks_retrieved: int
+
+
+class AskResponse(BaseModel):
+    question: str
+    status: Literal["answered", "insufficient_evidence"]
+    model: str | None = Field(description="LLM used; null when no evidence was retrieved and the LLM was not called.")
+    answer: AnswerReport
+    citations: list[CitationOut]
+    citation_check: CitationCheckOut
+    warnings: list[str]
+    retrieval: RetrievalOut

@@ -1,0 +1,14 @@
+payment-service HikariCP statistics, one sample per two minutes (maximum pool size 20)
+time_utc  active  idle  waiting  total
+13:50     6       14    0        20
+14:00     7       13    0        20
+14:08     8       12    0        20
+14:10     9       11    0        20
+14:12     11      9     0        20
+14:14     13      7     0        20
+14:16     16      4     0        20
+14:18     19      1     0        20
+14:20     20      0     4        20
+14:22     20      0     63       20
+14:24     20      0     88       20
+14:26     20      0     101      20

@@ -1,0 +1,14 @@
+2026-03-14T14:20:55.120Z INFO  CheckoutController POST /api/checkout ok order=88606 ms=640
+2026-03-14T14:21:39.870Z ERROR PaymentClient POST payment-service/authorize timed out after 10000ms order=88611
+2026-03-14T14:21:39.874Z ERROR CheckoutController POST /api/checkout failed order=88611 status=504 cause=payment-service timeout
+2026-03-14T14:21:48.211Z ERROR PaymentClient POST payment-service/authorize timed out after 10000ms order=88614
+2026-03-14T14:22:05.002Z WARN  CheckoutMetrics error_rate=41% window=60s route=/api/checkout
+2026-03-14T14:22:30.660Z INFO  InventoryClient reserve ok order=88620 ms=38
+2026-03-14T14:22:30.671Z ERROR PaymentClient POST payment-service/authorize timed out after 10000ms order=88620
+2026-03-14T14:23:10.455Z WARN  CircuitBreaker payment-service state=OPEN failures=63% window=60s
+2026-03-14T14:23:12.019Z ERROR CheckoutController POST /api/checkout rejected order=88627 status=503 cause=circuit breaker open
+2026-03-14T14:23:40.300Z INFO  CircuitBreaker payment-service state=HALF_OPEN probe allowed
+2026-03-14T14:23:50.512Z ERROR PaymentClient probe to payment-service/authorize timed out after 10000ms
+2026-03-14T14:23:50.515Z WARN  CircuitBreaker payment-service state=OPEN
+2026-03-14T14:24:05.001Z WARN  CheckoutMetrics error_rate=87% window=60s route=/api/checkout
+2026-03-14T14:26:15.775Z INFO  InventoryClient reserve ok order=88650 ms=41

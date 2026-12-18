@@ -1,0 +1,7 @@
+2026-03-14T14:25:00Z pg_stat_activity snapshot cluster=main
+2026-03-14T14:25:00Z total_connections=31 max_connections=100
+2026-03-14T14:25:00Z user=payment_user connections=20 active=3 idle=0 idle_in_transaction=17 oldest_idle_in_transaction=14m12s
+2026-03-14T14:25:00Z user=inventory_user connections=6 active=1 idle=5 idle_in_transaction=0
+2026-03-14T14:25:00Z user=checkout_user connections=5 active=0 idle=5 idle_in_transaction=0
+2026-03-14T14:25:00Z cpu_utilisation=9% slow_queries_over_500ms_last_15m=0
+2026-03-14T14:25:00Z replication_lag=0s locks_waiting=0

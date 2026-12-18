@@ -10,7 +10,10 @@ from app.rag.models import Page
 
 logger = logging.getLogger(__name__)
 
-SUPPORTED_EXTENSIONS = {".pdf", ".txt", ".md"}
+SUPPORTED_EXTENSIONS = {".pdf", ".txt", ".md", ".log"}  # .log is read as plain text (structured log parsing is Phase 3)
+# Explicit so the stored MIME type does not depend on the OS's mimetypes database
+# (e.g. Windows has no mapping for .log).
+MIME_TYPES = {".pdf": "application/pdf", ".txt": "text/plain", ".md": "text/markdown", ".log": "text/plain"}
 
 
 class ExtractionError(Exception):

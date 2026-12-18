@@ -1,0 +1,30 @@
+# excerpt of payment-service.log: routine request lines are omitted, only notable lines are shown
+2026-03-14T13:42:11.230Z INFO  payment-service v2.14.0 started pid=4121 pool.max=20 pool.timeout=30000ms
+2026-03-14T13:58:03.115Z DEBUG AuthorizationRepository acquired connection conn=c-0390 for save(order=88001, attempt=1)
+2026-03-14T13:58:03.129Z DEBUG AuthorizationRepository released connection conn=c-0390 held_ms=14
+2026-03-14T13:58:03.131Z INFO  AuthorizationService authorization succeeded order=88001 attempt=1 ms=212
+2026-03-14T14:03:27.644Z DEBUG AuthorizationRepository acquired connection conn=c-0401 for save(order=88310, attempt=1)
+2026-03-14T14:03:27.659Z DEBUG AuthorizationRepository released connection conn=c-0401 held_ms=15
+2026-03-14T14:09:44.870Z WARN  CardGatewayClient upstream timeout after 5000ms order=88455
+2026-03-14T14:09:44.902Z INFO  AuthorizationService retrying authorization order=88455 attempt=2/3 backoff=200ms
+2026-03-14T14:09:45.131Z DEBUG AuthorizationRepository acquired connection conn=c-0412 for save(order=88455, attempt=2)
+2026-03-14T14:09:50.744Z INFO  AuthorizationService authorization succeeded order=88455 attempt=2 ms=5842
+2026-03-14T14:11:02.318Z WARN  CardGatewayClient upstream timeout after 5000ms order=88502
+2026-03-14T14:11:02.350Z INFO  AuthorizationService retrying authorization order=88502 attempt=2/3 backoff=200ms
+2026-03-14T14:11:02.571Z DEBUG AuthorizationRepository acquired connection conn=c-0419 for save(order=88502, attempt=2)
+2026-03-14T14:11:07.902Z INFO  AuthorizationService authorization succeeded order=88502 attempt=2 ms=5690
+2026-03-14T14:14:15.007Z WARN  CardGatewayClient upstream timeout after 5000ms order=88561
+2026-03-14T14:14:15.041Z INFO  AuthorizationService retrying authorization order=88561 attempt=2/3 backoff=200ms
+2026-03-14T14:14:15.260Z DEBUG AuthorizationRepository acquired connection conn=c-0433 for save(order=88561, attempt=2)
+2026-03-14T14:14:20.611Z INFO  AuthorizationService authorization succeeded order=88561 attempt=2 ms=5604
+2026-03-14T14:18:09.482Z WARN  HikariPool-1 pool usage high active=19 idle=1 waiting=0 total=20
+2026-03-14T14:19:31.250Z WARN  CardGatewayClient upstream timeout after 5000ms order=88598
+2026-03-14T14:19:31.284Z INFO  AuthorizationService retrying authorization order=88598 attempt=2/3 backoff=200ms
+2026-03-14T14:19:31.510Z DEBUG AuthorizationRepository acquired connection conn=c-0447 for save(order=88598, attempt=2)
+2026-03-14T14:21:07.412Z ERROR HikariPool-1 Connection is not available, request timed out after 30000ms (total=20, active=20, idle=0, waiting=37)
+2026-03-14T14:21:07.415Z ERROR AuthorizationService authorization failed order=88611 cause=SQLTransientConnectionException
+2026-03-14T14:21:12.980Z ERROR HikariPool-1 Connection is not available, request timed out after 30000ms (total=20, active=20, idle=0, waiting=41)
+2026-03-14T14:21:12.983Z ERROR AuthorizationService authorization failed order=88614 cause=SQLTransientConnectionException
+2026-03-14T14:22:40.075Z ERROR HikariPool-1 Connection is not available, request timed out after 30000ms (total=20, active=20, idle=0, waiting=63)
+2026-03-14T14:24:02.690Z WARN  HikariPool-1 pool exhausted active=20 idle=0 waiting=88
+2026-03-14T14:27:55.304Z ERROR HikariPool-1 Connection is not available, request timed out after 30000ms (total=20, active=20, idle=0, waiting=112)

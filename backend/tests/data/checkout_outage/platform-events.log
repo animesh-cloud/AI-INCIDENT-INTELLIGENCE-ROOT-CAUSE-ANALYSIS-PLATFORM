@@ -1,0 +1,8 @@
+2026-03-14T13:42:00Z EVENT deploy payment-service v2.14.0 by ci-bot strategy=rolling completed_at=13:42:40
+2026-03-14T14:05:20Z WARN  redis-cache latency avg=38ms for 90s (baseline 2ms) cause=background snapshot
+2026-03-14T14:06:50Z INFO  redis-cache latency back to baseline avg=2ms
+2026-03-14T14:08:02Z WARN  card-gateway (external provider) status page: elevated latency p95=4.8s
+2026-03-14T14:10:15Z WARN  disk usage logs-vol-2 at 81% (alert threshold 90%)
+2026-03-14T14:20:00Z INFO  inventory-service healthy p95=45ms error_rate=0.0%
+2026-03-14T14:25:00Z INFO  inventory-service healthy p95=44ms error_rate=0.0%
+2026-03-14T14:31:00Z WARN  card-gateway (external provider) status page: latency still elevated p95=4.6s

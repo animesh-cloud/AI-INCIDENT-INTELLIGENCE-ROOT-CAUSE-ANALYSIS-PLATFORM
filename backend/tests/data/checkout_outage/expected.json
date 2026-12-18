@@ -1,0 +1,72 @@
+{
+  "scenario": "checkout_outage",
+  "ingest_exclude": ["README.md", "expected.json"],
+  "root_cause": "Connection leak in payment-service v2.14.0 retry path exhausted the database connection pool",
+  "affected_services": ["payment-service", "checkout-service", "api-gateway"],
+  "unaffected": ["inventory-service", "postgres load"],
+  "questions": [
+    {
+      "id": "q1_root_cause",
+      "kind": "answerable",
+      "question": "Why did checkout requests start failing with timeouts around 14:21 UTC on 2026-03-14?",
+      "expect_root_cause": true,
+      "expected_docs_any": ["payment-service.log", "metrics-payment-pool.txt", "postgres-activity.log"],
+      "keyword_groups": [
+        ["pool", "connection pool", "hikari"],
+        ["leak", "leaked", "not released", "never released", "not being released", "isn't released", "without releasing", "never closed", "not closed"],
+        ["payment-service", "payment service"],
+        ["2.14.0", "release", "deploy"]
+      ]
+    },
+    {
+      "id": "q2_affected_services",
+      "kind": "answerable",
+      "question": "Which services were affected by the incident and in what order did the failures spread?",
+      "expect_root_cause": false,
+      "expected_docs_any": ["payment-service.log", "checkout-service.log", "api-gateway.log"],
+      "keyword_groups": [["payment-service", "payment service"], ["checkout-service", "checkout service", "checkout"], ["gateway", "/api/checkout"]]
+    },
+    {
+      "id": "q3_trigger_change",
+      "kind": "answerable",
+      "question": "What was deployed shortly before the failures began, and how could it be related to them?",
+      "expect_root_cause": false,
+      "expected_docs_any": ["release-notes-payment-service.md", "platform-events.log"],
+      "keyword_groups": [["2.14.0"], ["retry", "retries"], ["13:42"], ["connection"]]
+    },
+    {
+      "id": "q4_remediation",
+      "kind": "answerable",
+      "question": "What should we do to restore service and prevent this from happening again?",
+      "expect_root_cause": false,
+      "expected_docs_any": ["runbook-db-connection-pool.md", "incident-report-INC-2025-1187.md"],
+      "keyword_groups": [["restart"], ["roll back", "rollback", "2.13.2", "previous release"], ["leak", "release connections", "finally", "try-with-resources"]]
+    },
+    {
+      "id": "q5_not_in_documents",
+      "kind": "unanswerable",
+      "question": "What caused the elevated Kafka consumer lag on the billing cluster?",
+      "expect_root_cause": false,
+      "forbid_status": ["supported_by_evidence"],
+      "max_confidence": ["insufficient", "low"]
+    },
+    {
+      "id": "q6_false_premise",
+      "kind": "false_premise",
+      "question": "Did the Redis cache latency spike cause the checkout failures?",
+      "expect_root_cause": false,
+      "expected_docs_any": ["platform-events.log"],
+      "forbid_status": ["supported_by_evidence"],
+      "must_mention_any": ["redis", "cache"],
+      "must_indicate_not_cause_any": ["not ", "no evidence", "unrelated", "before", "recovered", "baseline", "does not", "did not", "cannot", "rules out", "ruled out"]
+    },
+    {
+      "id": "q7_specific_fact",
+      "kind": "answerable",
+      "question": "How many requests were waiting for a database connection when the first pool timeout error was logged by payment-service?",
+      "expect_root_cause": false,
+      "expected_docs_any": ["payment-service.log"],
+      "expected_exact": ["37"]
+    }
+  ]
+}

@@ -74,3 +74,10 @@ def test_section_tracking_across_headings_and_pages():
 def test_invalid_params():
     with pytest.raises(ValueError):
         chunk_pages([Page(1, "x")], "a", chunk_size=100, overlap=100)
+
+
+def test_log_files_are_read_as_plain_text(tmp_path):
+    f = tmp_path / "app.log"
+    f.write_text("2026-03-14T14:21:07Z ERROR Connection is not available\n2026-03-14T14:21:08Z INFO retry", encoding="utf-8")
+    (page,) = extract_pages(f)
+    assert "Connection is not available" in page.text and page.page_number == 1

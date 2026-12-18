@@ -1,0 +1,8 @@
+2026-03-14T14:20:00.000Z INFO  GatewayMetrics route=/api/checkout status_5xx=0.4% p95=910ms
+2026-03-14T14:20:00.000Z INFO  GatewayMetrics route=/api/catalog status_5xx=0.1% p95=120ms
+2026-03-14T14:22:00.000Z WARN  GatewayMetrics route=/api/checkout status_5xx=38.0% p95=10050ms
+2026-03-14T14:22:00.000Z INFO  GatewayMetrics route=/api/catalog status_5xx=0.1% p95=118ms
+2026-03-14T14:24:00.000Z ERROR GatewayMetrics route=/api/checkout status_5xx=86.5% p95=10080ms
+2026-03-14T14:24:00.000Z INFO  GatewayMetrics route=/api/catalog status_5xx=0.2% p95=121ms
+2026-03-14T14:26:00.000Z ERROR GatewayMetrics route=/api/checkout status_5xx=88.1% p95=10090ms
+2026-03-14T14:26:00.000Z INFO  GatewayMetrics route=/api/catalog status_5xx=0.1% p95=119ms

@@ -422,3 +422,9 @@ def test_search_with_no_documents_returns_nothing_even_if_qdrant_has_chunks(pipe
 
     pipeline.store.add_chunks("ghost", chunk_pages([Page(1, "lonely chunk about pools")], "g.md"), "rg")
     assert pipeline.search("pools", mode=mode, rerank=False).hits == []
+
+
+@pytest.mark.parametrize("name, mime", [("a.log", "text/plain"), ("a.txt", "text/plain"), ("a.md", "text/markdown")])
+def test_mime_type_is_deterministic_per_extension(pipeline, name, mime):
+    """Regression: guess_type() has no mapping for .log on Windows (stored application/octet-stream)."""
+    assert pipeline.ingest_bytes(name, b"some searchable text about connection pools").document.mime_type == mime

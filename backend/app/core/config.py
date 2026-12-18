@@ -37,9 +37,20 @@ class Settings(BaseSettings):
 
     # ---------- LLM ----------
     llm_provider: LLMProvider = LLMProvider.GEMINI
-    llm_model: str = "gemini-2.0-flash"
+    llm_model: str = "gemini-3.8-flash"
     gemini_api_key: SecretStr = SecretStr("")
     openai_api_key: SecretStr = SecretStr("")
+    # Provider calls can be slow (10-50 s observed for tiny prompts), so be generous.
+    llm_timeout_seconds: float = 120.0
+    # Transient failures (503, 504, timeouts, temporary 429 rate limits) are retried with exponential backoff and
+    # jitter; auth errors, invalid requests and exhausted quotas never are. Delays never exceed the maximum.
+    llm_max_retries: int = 3
+    llm_retry_base_delay_seconds: float = 1.0
+    llm_retry_max_delay_seconds: float = 30.0
+    llm_temperature: float = 0.1
+    llm_max_output_tokens: int = 4096
+    # Gemini 3.x "thinking" level (LOW/MEDIUM/HIGH...). Empty string = provider default.
+    llm_thinking_level: str = "LOW"
 
     # ---------- PostgreSQL ----------
     postgres_host: str = "localhost"

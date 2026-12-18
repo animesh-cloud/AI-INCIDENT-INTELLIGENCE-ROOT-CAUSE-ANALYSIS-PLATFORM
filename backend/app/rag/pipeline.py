@@ -17,7 +17,6 @@ running during a replacement may briefly see both versions' chunks.
 
 import hashlib
 import logging
-import mimetypes
 import re
 import shutil
 import time
@@ -35,7 +34,7 @@ from app.db.models import DOC_DELETING, DOC_READY, Document
 from app.db.session import SessionLocal
 from app.rag.chunking import chunk_pages
 from app.rag.citations import Citation, build_citations
-from app.rag.extraction import extract_pages
+from app.rag.extraction import MIME_TYPES, extract_pages
 from app.rag.hybrid import HybridRetriever
 from app.rag.reranker import Reranker, get_reranker
 from app.vectorstore.knowledge_store import KnowledgeStore, SearchHit
@@ -155,7 +154,7 @@ class RagPipeline:
         self, base, doc_id, name, original, digest, rel_path, size, revision_id, n_pages, n_chunks
     ) -> tuple[str, str] | None:
         """The commit point. Returns (old_revision_id, old_storage_path) when replacing, else None."""
-        mime = mimetypes.guess_type(name)[0] or "application/octet-stream"
+        mime = MIME_TYPES.get(Path(name).suffix.lower(), "application/octet-stream")
         with self.session_factory() as db:
             if base is None:
                 db.add(
